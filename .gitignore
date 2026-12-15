@@ -1,0 +1,9 @@
+.venv/
+models/
+batch_results*.csv
+tests/phrases/
+__pycache__/
+samples/
+debug_audio/
+logs/
+Videos/

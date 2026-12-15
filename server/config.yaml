@@ -1,0 +1,47 @@
+# Paths are relative to the project root.
+host: 0.0.0.0
+port: 8000
+
+supported_languages: [ar, en, zh, fr, de, ru, es, it]
+
+# Used when the driver speaks before any passenger language has been detected.
+default_passenger_lang: en
+# true: once detected, the passenger language is reused until new_passenger.
+lock_passenger_lang: true
+
+max_recording_s: 30
+min_recording_s: 0.3
+
+asr:
+  model: models/whisper/large-v3-turbo          # passenger side
+  # Driver side, fine-tuned for Egyptian Arabic. Set to null to use "model" for both.
+  # WARNING: this model declares NO LICENCE, so it is for evaluation only. Before any
+  # commercial use get permission, or switch to a licensed one (see README).
+  driver_model: models/whisper/egy-turbo-marwan
+  beam_size: 2
+  device: auto                      # auto | cpu | cuda (auto: GPU if it works, else CPU)
+  confidence_threshold: 0.80        # restricted language ID, tune on test data
+  min_avg_logprob: -1.0             # below this the transcript is not trusted
+
+translation:
+  # Any OpenAI-compatible endpoint: llama-server (scripts/start_llm.py) or Ollama
+  # (http://127.0.0.1:11434 with the Ollama model name below).
+  base_url: http://127.0.0.1:8080
+  model: gemma-4-e2b
+  timeout_s: 60
+
+tts:
+  dir: models/tts
+  num_threads: 4
+  supertonic:
+    voice: 0                        # speaker number inside the Supertonic voice file
+    num_steps: 8                    # fewer is faster but rougher
+  voices:
+    ar: sherpa-onnx-supertonic-3-tts-int8-2026-05-11   # OpenRAIL-M weights: check use restrictions
+    en: vits-piper-en_US-amy-medium
+    zh: vits-piper-zh_CN-huayan-medium
+    fr: vits-piper-fr_FR-siwis-medium
+    de: vits-piper-de_DE-thorsten-medium
+    ru: vits-piper-ru_RU-irina-medium
+    es: vits-piper-es_ES-davefx-medium
+    it: vits-piper-it_IT-paola-medium
